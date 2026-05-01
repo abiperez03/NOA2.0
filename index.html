@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOA JEWELRY</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div id="shopView">
+
+    <!-- NAVBAR -->
+    <nav class="noa-nav">
+      <div class="nav-inner">
+        <!-- Hamburger izquierda -->
+        <button class="nav-hamburger" id="menuBtn" aria-label="Menú">
+          <span></span><span></span><span></span>
+        </button>
+        <!-- Brand centrado -->
+        <a href="#" class="nav-brand" onclick="scrollToTop()">NOA<em>JEWELRY</em></a>
+        <!-- Íconos derecha -->
+        <div class="d-flex align-items-center gap-2">
+          <button class="nav-icon-btn" id="searchToggleBtn" aria-label="Buscar">
+            <i class="bi bi-search"></i>
+          </button>
+          <button class="nav-icon-btn position-relative" id="cartBtn" aria-label="Carrito">
+            <i class="bi bi-bag"></i>
+            <span class="cart-dot" id="cartDot"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de búsqueda -->
+      <div class="nav-search" id="navSearch">
+        <input type="text" id="searchInput" placeholder="Buscar joyas..." autocomplete="off" />
+        <button onclick="closeSearch()"><i class="bi bi-x-lg"></i></button>
+      </div>
+
+      <!-- Menú mobile -->
+      <div class="mobile-menu" id="mobileMenu">
+        <ul>
+          <li><a href="#" onclick="filterCat('');closeMobile()"><i class="bi bi-grid me-2"></i>Todo el catálogo</a></li>
+
+          <li><a href="#" onclick="filterCat('aretes');closeMobile()">
+              <i class="bi bi-gem me-2"></i>Aretes</a></li>
+
+          <li><a href="#" onclick="filterCat('anillos');closeMobile()">
+              <i class="bi bi-circle-square me-2"></i>Anillos</a></li>
+
+          <li><a href="#" onclick="filterCat('pulseras');closeMobile()">
+              <i class="bi bi-link-45deg me-2"></i>Pulseras</a></li>
+
+          <li><a href="#" onclick="filterCat('collares');closeMobile()">
+              <i class="bi bi-stars me-2"></i>Collares</a></li>
+
+          <li><a href="#" onclick="filterCat('relojes');closeMobile()">
+              <i class="bi bi-watch me-2"></i>Relojes</a></li>
+
+          <li><a href="#" onclick="filterCat('caballero');closeMobile()">
+              <i class="bi bi-person me-2"></i>Caballero</a></li>
+
+          <li><a href="#" onclick="filterCat('otros');closeMobile()">
+              <i class="bi bi-box me-2"></i>Otros</a></li>
+          <li class="mobile-divider"></li>
+          <li><a href="#tendencias" onclick="closeMobile()"><i class="bi bi-fire me-2"></i>Tendencias</a></li>
+          <li><a href="#pedidos" onclick="closeMobile()"><i class="bi bi-calendar3 me-2"></i>Fechas de Pedido</a></li>
+          <li><a href="#contacto" onclick="closeMobile()"><i class="bi bi-whatsapp me-2"></i>Contacto</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="hero-media">
+        <img src="img/HERO.jpg" alt="NOA Jewelry"
+          onerror="this.src='https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=1200&q=85'" />
+        <div class="hero-overlay"></div>
+      </div>
+      <div class="hero-content px-3 px-md-0">
+        <h1 class="hero-title">Joyería de<br /><em>acero inoxidable</em></h1>
+        <button class="btn-noa" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">
+          Explorar Catálogo
+        </button>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-strip">
+      <div class="marquee-track">
+        <span>ACERO 316L &nbsp;·&nbsp; ARETES &nbsp;·&nbsp; ANILLOS &nbsp;·&nbsp; PULSERAS &nbsp;·&nbsp; COLLARES
+          &nbsp;·&nbsp; RELOJES &nbsp;·&nbsp; CABALLERO &nbsp;·&nbsp; ENVÍO GRATIS &nbsp;·&nbsp; TEOPISCA, CHIAPAS
+          &nbsp;·&nbsp;</span>
+        <span aria-hidden="true">ACERO 316L &nbsp;·&nbsp; ARETES &nbsp;·&nbsp; ANILLOS &nbsp;·&nbsp; PULSERAS
+          &nbsp;·&nbsp; COLLARES &nbsp;·&nbsp; RELOJES &nbsp;·&nbsp; CABALLERO &nbsp;·&nbsp; ENVÍO GRATIS &nbsp;·&nbsp;
+          TEOPISCA, CHIAPAS &nbsp;·&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- AVISO PEDIDOS QUINCENALES -->
+    <div class="order-alert-banner">
+      <div class="container">
+        <div class="row align-items-center g-2">
+          <div class="col-auto">
+            <i class="bi bi-calendar-check order-alert-icon"></i>
+          </div>
+          <div class="col">
+            <strong>Pedidos quincenales:</strong> cerramos pedidos cada <strong>1° y 15 de cada mes</strong>.
+            Tu joya llega en aprox. 3 semanas. <a href="#pedidos" class="order-alert-link">Ver próximas fechas →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATÁLOGO -->
+    <section class="section" id="catalogo">
+      <div class="container">
+        <div class="row g-2 mb-3">
+          <div class="col-12">
+            <h2 class="section-title mb-0">Catálogo</h2>
+          </div>
+          <!-- Filtros categoría -->
+          <div class="col-12">
+            <div class="filter-scroll-wrap">
+              <div class="cat-filters" id="catFilters">
+                <button class="cat-pill active" data-cat="">Todo</button>
+                <button class="cat-pill" data-cat="aretes">Aretes</button>
+                <button class="cat-pill" data-cat="anillos">Anillos</button>
+                <button class="cat-pill" data-cat="pulseras">Pulseras</button>
+                <button class="cat-pill" data-cat="collares">Collares</button>
+                <button class="cat-pill" data-cat="relojes">Relojes</button>
+                <button class="cat-pill" data-cat="caballero">Caballero</button>
+                <button class="cat-pill" data-cat="otros">Otros</button>
+              </div>
+            </div>
+          </div>
+          <!-- Filtros material -->
+          <div class="col-12">
+            <div class="filter-scroll-wrap">
+              <div class="material-filters" id="materialFilters">
+                <button class="mat-pill active" data-mat="">Todos los materiales</button>
+                <button class="mat-pill" data-mat="acero-316l">Acero 316L</button>
+                <button class="mat-pill" data-mat="acero-316">Acero 316</button>
+                <button class="mat-pill" data-mat="acero-304">Acero 304</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Grid -->
+        <div class="row g-3 g-md-4" id="productGrid"></div>
+        <p class="no-results d-none text-center py-5 text-muted" id="noResults">
+          <i class="bi bi-search d-block fs-1 mb-2"></i>
+          No se encontraron productos.
+        </p>
+      </div>
+    </section>
+
+    <!-- TENDENCIAS -->
+    <section class="section section-cream" id="tendencias">
+      <div class="container">
+        <p class="eyebrow">Lo más popular</p>
+        <h2 class="section-title mb-4">Tendencias</h2>
+        <div class="row g-3 g-md-4" id="trendingGrid"></div>
+      </div>
+    </section>
+
+    <!-- CATEGORÍAS VISUAL -->
+    <section class="section section-dark" id="categorias">
+      <div class="container">
+        <h2 class="section-title light mb-4">Comprar por Categoría</h2>
+        <div class="row g-2">
+          <div class="col-6 col-md-4">
+            <div class="cat-tile" onclick="filterCat('aretes')">
+              <img src="img/cat_aretes.jpg" alt="Aretes"
+                onerror="this.src='https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&q=80'" />
+              <div class="cat-tile-label">Aretes</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4">
+            <div class="cat-tile" onclick="filterCat('anillos')">
+              <img src="img/cat_anillos.jpg" alt="Anillos"
+                onerror="this.src='https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&q=80'" />
+              <div class="cat-tile-label">Anillos</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4">
+            <div class="cat-tile" onclick="filterCat('pulseras')">
+              <img src="img/cat_pulseras.jpg" alt="Pulseras"
+                onerror="this.src='https://images.unsplash.com/photo-1573408301185-9519f94816b5?w=600&q=80'" />
+              <div class="cat-tile-label">Pulseras</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4">
+            <div class="cat-tile" onclick="filterCat('collares')">
+              <img src="img/cat_collares.jpg" alt="Collares"
+                onerror="this.src='https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&q=80'" />
+              <div class="cat-tile-label">Collares</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4">
+            <div class="cat-tile" onclick="filterCat('relojes')">
+              <img src="img/cat_relojes.jpg" alt="Relojes"
+                onerror="this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80'" />
+              <div class="cat-tile-label">Relojes</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4">
+            <div class="cat-tile" onclick="filterCat('caballero')">
+              <img src="img/cat_caballero.jpg" alt="Caballero"
+                onerror="this.src='https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?w=600&q=80'" />
+              <div class="cat-tile-label">Caballero</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4">
+            <div class="cat-tile" onclick="filterCat('otros')">
+              <img src="img/cat_otros.png" alt="Otros"
+                onerror="this.src='https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=600&q=80'" />
+              <div class="cat-tile-label">Otros</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PEDIDOS QUINCENALES -->
+    <section class="section" id="pedidos">
+      <div class="container">
+        <div class="row g-4 align-items-start">
+          <!-- Info -->
+          <div class="col-12 col-lg-5">
+            <p class="eyebrow">¿Cómo funciona?</p>
+            <h2 class="section-title">Pedidos por<br /><em style="font-style:italic">encargo</em></h2>
+            <p class="body-text mt-3">
+              Toda nuestra joyería se hace <strong>bajo pedido</strong>. No manejamos inventario físico permanente,
+              lo que nos permite ofrecer mayor variedad y los mejores precios.
+            </p>
+            <div class="order-steps">
+              <div class="order-step">
+                <div class="step-num">1</div>
+                <div>
+                  <strong>Haz tu pedido antes del corte</strong>
+                  <p>Cada 1° y 15 de mes cerramos los pedidos de esa quincena.</p>
+                </div>
+              </div>
+              <div class="order-step">
+                <div class="step-num">2</div>
+                <div>
+                  <strong>Confirma tu pago</strong>
+                  <p>Transferencia bancaria o pago en efectivo al coordinar entrega.</p>
+                </div>
+              </div>
+              <div class="order-step">
+                <div class="step-num">3</div>
+                <div>
+                  <strong>Espera ~3 semanas</strong>
+                  <p>Tu joya llega a Teopisca en aproximadamente 21 días.</p>
+                </div>
+              </div>
+              <div class="order-step">
+                <div class="step-num">4</div>
+                <div>
+                  <strong>Te avisamos por WhatsApp</strong>
+                  <p>Cuando llegue coordinamos la entrega contigo.</p>
+                </div>
+              </div>
+            </div>
+            <div class="stock-note mt-4">
+              <i class="bi bi-lightning-charge-fill"></i>
+              <div>
+                <strong>IMPORTANTE:</strong> Si el producto está en existencia, te lo entregamos
+                de inmediato sin esperar la quincena. Te avisamos por WhatsApp.
+              </div>
+            </div>
+          </div>
+          <!-- Calendario -->
+          <div class="col-12 col-lg-7">
+            <div class="calendar-card">
+              <div class="calendar-header">
+                <button class="cal-nav-btn" onclick="changeMonth(-1)"><i class="bi bi-chevron-left"></i></button>
+                <h3 class="cal-month-title" id="calMonthTitle"></h3>
+                <button class="cal-nav-btn" onclick="changeMonth(1)"><i class="bi bi-chevron-right"></i></button>
+              </div>
+              <div class="cal-weekdays">
+                <span>Dom</span><span>Lun</span><span>Mar</span>
+                <span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span>
+              </div>
+              <div class="cal-grid" id="calGrid"></div>
+              <div class="cal-legend">
+                <div class="leg-item"><span class="leg-dot leg-cutoff"></span>Cierre de pedido</div>
+                <div class="leg-item"><span class="leg-dot leg-today"></span>Hoy</div>
+              </div>
+            </div>
+            <div class="mt-3">
+              <h6 class="next-dates-title">Próximos cierres de pedido</h6>
+              <div class="row g-2" id="nextDatesContainer"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANNER MATERIALES -->
+    <section class="section section-cream">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-12 col-md-6">
+            <img src="https://images.unsplash.com/photo-1611085583191-a3b181a88401?w=800&q=80" class="img-fluid w-100"
+              style="object-fit:cover;max-height:420px" alt="Acero" />
+          </div>
+          <div class="col-12 col-md-6 ps-md-5">
+            <h2 class="section-title">Acero inoxidable<br /><em>316L, 316 y 304</em></h2>
+
+            <div class="d-flex flex-wrap gap-2 mt-3 mb-4">
+              <span class="mat-badge">316L — Uso diario</span>
+              <span class="mat-badge">316 — Uso medio diario</span>
+              <span class="mat-badge">304 — Uso ocasional</span>
+            </div>
+            <button class="btn-noa dark"
+              onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">
+              Ver Catálogo Completo
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer py-5" id="contacto">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-12 col-md-5">
+            <div class="brand-logo-lg mb-3">NOA<em>JEWELRY</em></div>
+            <p class="text-muted small">Joyería en acero inoxidable hecha para durar.<br />Entregas en Teopisca,
+              Chiapas.</p>
+            <div class="social-row mt-3">
+              <a href="https://www.instagram.com/noajewelry_777?igsh=MWVwZnNheTQxZWJxdA==" target="_blank"
+                aria-label="Instagram">
+                <i class="bi bi-instagram"></i>
+              </a>
+              <a href="https://www.facebook.com/cute.accessories.9314/" target="_blank" aria-label="Facebook">
+                <i class="bi bi-facebook"></i>
+              </a>
+            </div>
+          </div>
+          <div class="col-6 col-md-2">
+            <h6 class="footer-heading">Tienda</h6>
+            <ul class="footer-links">
+              <li><a href="#" onclick="filterCat('aretes')">Aretes</a></li>
+              <li><a href="#" onclick="filterCat('anillos')">Anillos</a></li>
+              <li><a href="#" onclick="filterCat('pulseras')">Pulseras</a></li>
+              <li><a href="#" onclick="filterCat('collares')">Collares</a></li>
+              <li><a href="#" onclick="filterCat('relojes')">Relojes</a></li>
+              <li><a href="#" onclick="filterCat('caballero')">Caballero</a></li>
+              <li><a href="#" onclick="filterCat('otros')">Otros</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-2">
+            <h6 class="footer-heading">Materiales</h6>
+            <ul class="footer-links">
+              <li><a href="#" onclick="filterMat('acero-316l')">Acero 316L</a></li>
+              <li><a href="#" onclick="filterMat('acero-316')">Acero 316</a></li>
+              <li><a href="#" onclick="filterMat('acero-304')">Acero 304</a></li>
+            </ul>
+          </div>
+          <div class="col-12 col-md-3">
+            <h6 class="footer-heading">Contacto</h6>
+            <ul class="footer-links" id="footerContact"></ul>
+          </div>
+        </div>
+        <hr class="mt-4" style="border-color:#222" />
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-2">
+          <span id="footerCopy" class="text-muted" style="font-size:.75rem"></span>
+          <a href="#" class="admin-link" onclick="openAdmin(event)">Admin</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ══ MODAL DETALLE PRODUCTO ══ -->
+  <div class="modal-backdrop-noa" id="detailBackdrop" onclick="closeDetail()"></div>
+  <div class="modal-noa modal-detail" id="detailModal">
+    <div class="modal-noa-inner p-0">
+      <button class="modal-close modal-close-detail" onclick="closeDetail()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+      <div class="detail-grid">
+        <div class="detail-carousel">
+          <div class="carousel-track" id="detailCarouselTrack"></div>
+          <button class="carousel-btn prev" id="carouselPrev" onclick="slideCarousel(-1)">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+          <button class="carousel-btn next" id="carouselNext" onclick="slideCarousel(1)">
+            <i class="bi bi-chevron-right"></i>
+          </button>
+          <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+        <div class="detail-info">
+          <p class="detail-category" id="detailCategory"></p>
+          <h2 class="detail-name" id="detailName"></h2>
+          <p class="detail-price" id="detailPrice"></p>
+          <div class="detail-row">
+            <span class="detail-label"><i class="bi bi-shield-check me-1"></i>Material</span>
+            <span class="detail-value" id="detailMaterial"></span>
+          </div>
+          <div class="detail-row" id="detailColorsRow">
+            <span class="detail-label"><i class="bi bi-palette me-1"></i>Colores disponibles</span>
+            <div class="detail-colors" id="detailColors"></div>
+          </div>
+          <div class="detail-row d-none" id="detailSizesRow">
+            <span class="detail-label"><i class="bi bi-rulers me-1"></i>Talla / Número</span>
+            <div class="detail-sizes" id="detailSizes"></div>
+          </div>
+          <div class="detail-order-note">
+            <i class="bi bi-clock me-2"></i>
+            Producto por encargo — entrega aprox. 3 semanas desde el cierre de quincena.
+            Si hay existencia, te avisamos por WhatsApp para entrega inmediata.
+          </div>
+          <p class="detail-desc" id="detailDesc"></p>
+          <div class="detail-actions">
+            <button class="btn-noa dark detail-add-btn" onclick="addToCartFromDetail()">
+              <i class="bi bi-bag-plus me-2"></i>Agregar al Carrito
+            </button>
+            <a class="detail-wa-btn" id="detailWABtn" href="#" target="_blank">
+              <i class="bi bi-whatsapp me-2"></i>Preguntar por WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ CARRITO ══ -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <aside class="cart-panel" id="cartPanel">
+    <div class="cart-panel-head">
+      <span class="cart-panel-title">Tu Carrito</span>
+      <button class="cart-close" onclick="closeCart()"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="cart-panel-body" id="cartBody"></div>
+    <div class="cart-panel-foot" id="cartFoot"></div>
+  </aside>
+
+  <!-- ══ CHECKOUT ══ -->
+  <div class="modal-backdrop-noa" id="checkoutBackdrop"></div>
+  <div class="modal-noa" id="checkoutModal">
+    <div class="modal-noa-inner">
+      <button class="modal-close" onclick="closeCheckout()"><i class="bi bi-x-lg"></i></button>
+      <div class="row g-4">
+        <div class="col-12 col-md-6">
+          <h3 class="modal-title">Datos de Entrega</h3>
+          <div class="shipping-notice mb-3">
+            <i class="bi bi-geo-alt-fill me-2"></i>
+            Entregas en <strong>Teopisca, Chiapas</strong> — Envío siempre gratis
+          </div>
+          <div class="field-group">
+            <label>Nombre completo *</label>
+            <input type="text" id="f_name" placeholder="Tu nombre completo" />
+          </div>
+          <div class="field-group">
+            <label>Email *</label>
+            <input type="email" id="f_email" placeholder="correo@ejemplo.com" />
+          </div>
+          <div class="field-group">
+            <label>Teléfono / WhatsApp *</label>
+            <input type="tel" id="f_phone" placeholder="Ej: 9921046910" />
+          </div>
+          <div class="field-group">
+            <label>Colonia / Dirección *</label>
+            <textarea id="f_address" rows="2" placeholder="Colonia, calle y número en Teopisca"></textarea>
+          </div>
+          <div class="field-group">
+            <label>Notas adicionales</label>
+            <textarea id="f_notes" rows="2" placeholder="Indicaciones para la entrega..."></textarea>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <h3 class="modal-title">Método de Pago</h3>
+          <div class="payment-methods mb-3">
+            <button class="payment-option active" id="payOptTransfer" onclick="selectPayment('transfer')">
+              <i class="bi bi-bank"></i>
+              <div><strong>Transferencia / OXXO</strong><span></span></div>
+              <i class="bi bi-check-circle-fill check-icon"></i>
+            </button>
+            <button class="payment-option" id="payOptCash" onclick="selectPayment('cash')">
+              <i class="bi bi-whatsapp"></i>
+              <div><strong>Pago en efectivo</strong><span>Coordinar por WhatsApp</span></div>
+              <i class="bi bi-check-circle-fill check-icon"></i>
+            </button>
+          </div>
+          <div id="panelTransfer">
+            <div class="transfer-card" id="transferCard"></div>
+            <div class="transfer-note mt-2">
+              <i class="bi bi-info-circle me-1"></i>
+              Envía tu comprobante por WhatsApp. Tu pedido entra al siguiente corte quincenal.
+            </div>
+          </div>
+          <div id="panelCash" class="d-none">
+            <div class="cash-card">
+              <i class="bi bi-whatsapp cash-icon"></i>
+              <p>Te contactaremos por WhatsApp para coordinar el pago y la entrega en Teopisca.</p>
+              <a id="cashWALink" href="#" target="_blank" class="btn-noa dark d-inline-block mt-2">
+                <i class="bi bi-whatsapp me-2"></i>Escribir ahora
+              </a>
+            </div>
+          </div>
+          <div class="order-summary-box mt-3">
+            <h4 class="summary-title">Resumen</h4>
+            <div id="summaryItems"></div>
+            <div class="summary-total">
+              <span>Total</span>
+              <span id="summaryTotal" class="total-amt"></span>
+            </div>
+            <div class="free-shipping-note mt-2">
+              <i class="bi bi-truck me-1"></i>Entrega gratis en Teopisca · Aprox. 3 semanas
+            </div>
+          </div>
+          <button class="btn-noa dark w-100 mt-3" id="confirmBtn" onclick="confirmOrder()">
+            <span id="confirmText">Confirmar Pedido</span>
+            <span id="confirmSpinner" class="d-none ms-2"><i class="bi bi-arrow-repeat spin"></i></span>
+          </button>
+          <p id="formspreeStatus" class="formspree-status d-none mt-2"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ÉXITO -->
+  <div class="modal-backdrop-noa" id="successBackdrop"></div>
+  <div class="modal-noa small" id="successModal">
+    <div class="modal-noa-inner text-center px-3 px-md-4">
+      <button class="modal-close" onclick="closeSuccess()"><i class="bi bi-x-lg"></i></button>
+      <div class="success-circle mx-auto"><i class="bi bi-check-lg"></i></div>
+      <h3 class="modal-title mt-3">¡Pedido Confirmado!</h3>
+      <p id="successMsg" class="success-body"></p>
+      <div id="successTransferBlock">
+        <p class="success-sub">Envía tu comprobante de transferencia por WhatsApp:</p>
+        <a id="successWA" href="#" target="_blank" class="btn-noa dark d-inline-block mt-1">
+          <i class="bi bi-whatsapp me-2"></i>Enviar comprobante
+        </a>
+      </div>
+      <div id="successCashBlock" class="d-none">
+        <p class="success-sub">Te contactamos pronto. También puedes escribirnos:</p>
+        <a id="successCashWA" href="#" target="_blank" class="btn-noa dark d-inline-block mt-1">
+          <i class="bi bi-whatsapp me-2"></i>Abrir WhatsApp
+        </a>
+      </div>
+      <button class="btn-ghost d-block mt-2" onclick="closeSuccess()">Seguir comprando</button>
+    </div>
+  </div>
+
+  <!-- ══ ADMIN ══ -->
+  <div id="adminView" class="d-none">
+    <nav class="admin-nav">
+      <div class="admin-nav-inner container-fluid px-3">
+        <span class="admin-brand">NOA <em>Admin</em></span>
+        <div class="d-flex align-items-center gap-1 gap-md-2">
+          <button class="admin-tab-btn active" data-tab="products" onclick="switchTab('products',this)">
+            <i class="bi bi-gem d-none d-sm-inline"></i> Productos
+          </button>
+          <button class="admin-tab-btn" data-tab="orders" onclick="switchTab('orders',this)">
+            <i class="bi bi-bag-check d-none d-sm-inline"></i> Pedidos
+          </button>
+          <button class="btn-admin-outline ms-1" onclick="exitAdmin()">
+            <i class="bi bi-box-arrow-left me-1"></i><span class="d-none d-sm-inline">Ver Tienda</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <div class="admin-body container-fluid px-3 px-md-4 py-4">
+
+      <!-- Tab Productos -->
+      <div class="admin-tab" id="tab-products">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+          <h2 class="admin-title">Productos</h2>
+          <div class="d-flex gap-2">
+            <button class="btn-gold" onclick="openProductForm()">
+              <i class="bi bi-plus-lg me-1"></i>Agregar
+            </button>
+            <button class="btn-admin-reset" onclick="resetProductsToBase()" title="Restaurar productos del código">
+              <i class="bi bi-arrow-counterclockwise me-1"></i>Resetear
+            </button>
+          </div>
+        </div>
+
+        <!-- Aviso persistencia -->
+        <div class="persist-notice mb-3">
+          <i class="bi bi-check-circle-fill me-2"></i>
+          Los productos que agregues o edites se guardan automáticamente en este navegador.
+        </div>
+
+        <!-- Formulario -->
+        <div class="admin-form-card d-none" id="productFormCard">
+          <h5 class="admin-form-title" id="formTitle">Nuevo Producto</h5>
+          <div class="row g-3">
+            <div class="col-12 col-sm-6">
+              <label class="field-label">Nombre *</label>
+              <input type="text" id="af_name" placeholder="Ej: Aretes Flor" class="field-input" />
+            </div>
+            <div class="col-12 col-sm-6">
+              <label class="field-label">Precio (MXN) *</label>
+              <input type="number" id="af_price" placeholder="350" min="0" class="field-input" />
+            </div>
+            <div class="col-12 col-sm-6">
+              <label class="field-label">Categoría *</label>
+              <select id="af_category" class="field-input">
+                <option value="">— Seleccionar —</option>
+                <option value="aretes">Aretes</option>
+                <option value="anillos">Anillos</option>
+                <option value="pulseras">Pulseras</option>
+                <option value="collares">Collares</option>
+                <option value="relojes">Relojes</option>
+                <option value="caballero">Caballero</option>
+                <option value="otros">Otros</option>
+              </select>
+            </div>
+            <div class="col-12 col-sm-6">
+              <label class="field-label">Material *</label>
+              <select id="af_material" class="field-input">
+                <option value="">— Seleccionar —</option>
+                <option value="acero-316l">Acero Inoxidable 316L</option>
+                <option value="acero-316">Acero Inoxidable 316</option>
+                <option value="acero-304">Acero Inoxidable 304</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="field-label">URLs de imágenes (una por línea)</label>
+              <textarea id="af_images" rows="3" placeholder="https://imagen1.jpg&#10;https://imagen2.jpg"
+                class="field-input"></textarea>
+            </div>
+            <div class="col-12 col-sm-6">
+              <label class="field-label">Colores disponibles (separados por coma)</label>
+              <input type="text" id="af_colors" placeholder="Dorado, Plateado, Rosado" class="field-input" />
+            </div>
+            <div class="col-12 col-sm-6">
+              <label class="field-label">Tallas (solo anillos/relojes, separadas por coma)</label>
+              <input type="text" id="af_sizes" placeholder="S, M, L o 14, 16, 18" class="field-input" />
+            </div>
+            <div class="col-12">
+              <label class="field-label">Descripción</label>
+              <textarea id="af_desc" rows="3" placeholder="Describe el producto..." class="field-input"></textarea>
+            </div>
+            <div class="col-12 d-flex flex-wrap gap-4">
+              <label class="toggle-label">
+                <input type="checkbox" id="af_active" checked />
+                <span class="toggle-switch"></span>
+                Visible en tienda
+              </label>
+              <label class="toggle-label">
+                <input type="checkbox" id="af_trending" />
+                <span class="toggle-switch"></span>
+                En Tendencias
+              </label>
+            </div>
+          </div>
+          <div class="d-flex gap-2 mt-3">
+            <button class="btn-gold" onclick="saveProduct()">Guardar</button>
+            <button class="btn-ghost" onclick="closeProductForm()">Cancelar</button>
+          </div>
+        </div>
+
+        <!-- Tabla -->
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Foto</th>
+                <th>Nombre</th>
+                <th>Cat.</th>
+                <th>Material</th>
+                <th>Precio</th>
+                <th>Tend.</th>
+                <th>Visible</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="adminProductBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab Pedidos -->
+      <div class="admin-tab d-none" id="tab-orders">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+          <h2 class="admin-title">Pedidos</h2>
+          <span class="text-muted small">Guardados en este dispositivo</span>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <button class="status-pill active" onclick="filterOrders('',this)">Todos</button>
+          <button class="status-pill" onclick="filterOrders('pending',this)">Sin pagar</button>
+          <button class="status-pill" onclick="filterOrders('paid',this)">Pagado</button>
+          <button class="status-pill" onclick="filterOrders('shipped',this)">Enviado</button>
+          <button class="status-pill" onclick="filterOrders('delivered',this)">Entregado</button>
+        </div>
+        <div id="ordersContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin login -->
+  <div class="modal-backdrop-noa" id="adminLoginBackdrop"></div>
+  <div class="modal-noa small" id="adminLoginModal">
+    <div class="modal-noa-inner text-center px-3 px-md-4">
+      <button class="modal-close" onclick="closeAdminLogin()"><i class="bi bi-x-lg"></i></button>
+      <i class="bi bi-lock-fill" style="font-size:2rem;color:var(--gold)"></i>
+      <h4 class="modal-title mt-3">Acceso Admin</h4>
+      <div class="field-group mt-3 text-start">
+        <label>Contraseña</label>
+        <input type="password" id="adminPassInput" placeholder="••••••••"
+          onkeydown="if(event.key==='Enter')checkAdminPass()" />
+      </div>
+      <p class="admin-error d-none" id="adminError">Contraseña incorrecta</p>
+      <button class="btn-noa dark w-100 mt-3" onclick="checkAdminPass()">Entrar</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
